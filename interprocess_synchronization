@@ -1,0 +1,38 @@
+Event:
+
+Semaphore:
+  Methods:
+  1. new(int keycount) - create semaphore with specified number of keys
+  2. get(int keycount) - get a key from the bucket and access the resource
+  3. put(int keycount) - release the key once the access is complete
+  4. try_get(int keycount) - Try to obtain a key without blocking
+
+  Exmaple:
+  semaphore smX;
+
+Mailbox:
+  Mailbox are used to transfer data/message between different processes. It is by default parameterized mailbox where it can send and receive any type of message. It can be parameterized to a strict type as well.
+
+  Methods:
+  1. new(int bound)      - create a mailbox with bound > 0 indicating bounded mailbox and put becomes a blocking call and if bound = 0 then mailbox is unbounded making put non-blocking call
+  2. put(T message)      - put a message of type T in the mailbox. if unbounded then it puts the message successfully and if bounded then it needs to wait for the room in the FIFO before putting the message
+  3. try_put(T message)  - try to put a message of type T in the mailbox. if it can put then the method returns 1 and if it cannot put the method returns 0  
+  4. get(ref T message)  - retrieve message from mailbox and remove it from the mailbox
+  5. peek()              - retrieve message from the mailbox but do not remove it. it creates a copy of the message
+  6. try_get()           - try to retrieve message from the mailbox. non blocking call 
+  7. try_peek()          - try to retrieve message from the mailbox. non blocking call
+  8. num()               - number of entries in the mailbox
+
+  Example:
+    mailbox mbx;
+    mailbox #(string) mbx_string;
+
+    mbx = new();
+    mbx_string = new(5);
+
+    mbx.put(class);
+    mbx.put(string);
+    mbx.put(int)
+
+    mbx_string("karan");
+    mbx_string("pandya");
